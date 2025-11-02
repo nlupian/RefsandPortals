@@ -6,7 +6,7 @@ export function TimerChallenge({ title, targetTime }) {
 
     function handleStart() {
         setTimeout(() => {
-
+            setTimerExpired(true);
         }, targetTime * 1000)
     }
 
