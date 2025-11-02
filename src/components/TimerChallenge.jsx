@@ -1,6 +1,8 @@
+import { useState } from "react";
+
 export function TimerChallenge({ title, targetTime }) {
 
-    const 
+    const [timerExpired, setTimerExpired] = useState(false);
 
     function handleStart() {
         setTimeout(() => {
