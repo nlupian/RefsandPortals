@@ -1,4 +1,13 @@
 export function TimerChallenge({ title, targetTime }) {
+
+    const 
+
+    function handleStart() {
+        setTimeout(() => {
+
+        }, targetTime * 1000)
+    }
+
   return (
     <section className="challenge">
       <h2>{title}</h2>
