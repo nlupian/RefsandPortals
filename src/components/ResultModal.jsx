@@ -1,6 +1,6 @@
 export function ResultModal({ result, targetTime }) {
   return (
-    <dialog className="result modal">
+    <dialog className="result modal" open>
       <h2>You {result}</h2>
       <p>The target time was {targetTime} seconds.</p>
       <p>
