@@ -1,8 +1,17 @@
-import { useImperativeHandle } from "react";
+import { useImperativeHandle, useRef } from "react";
 
-useImperativeHandle();
 
 export function ResultModal({ ref, result, targetTime }) {
+  const dialog = useRef();
+
+  useImperativeHandle(ref, () => {
+    return {
+      open() {
+        dialog.current.showModal();
+      }
+    }
+  });
+  
   return (
     <dialog ref={ref} className="result-modal">
       <h2>You {result}</h2>
