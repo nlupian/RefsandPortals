@@ -38,7 +38,7 @@ export function TimerChallenge({ title, targetTime }) {
         </p>
         <p>
           <button onClick={timerIsActive ? handleStop : handleStart}>
-            {timerStarted ? 'Stop' : 'Start'} Challenge
+            {timerIsActive ? 'Stop' : 'Start'} Challenge
           </button>
         </p>
         <p className={timerIsActive ? 'active' : undefined}>
