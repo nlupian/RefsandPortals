@@ -13,7 +13,8 @@ export function TimerChallenge({ title, targetTime }) {
 
   if (timeRemaining <= 0) {
     clearInterval(timer.current);
-    setTimeRemaining(targetTime * 1000)
+    setTimeRemaining(targetTime * 1000);
+    dialog.current.open();
   }
 
   function handleStart() {
@@ -23,6 +24,7 @@ export function TimerChallenge({ title, targetTime }) {
   }
 
   function handleStop() {
+    dialog.current.open();
     clearInterval(timer.current);
   }
 
