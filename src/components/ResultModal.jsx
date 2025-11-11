@@ -1,7 +1,10 @@
 import { useImperativeHandle, useRef } from 'react';
 
-export function ResultModal({ ref, result, targetTime }) {
+export function ResultModal({ ref, targetTime, remainingTime }) {
   const dialog = useRef();
+
+  const userLost = remainingTime <= 0;
+  const formattedRemainingTime = (remainingTime / 1000).toFixed(2);
 
   useImperativeHandle(ref, () => {
     return {
@@ -13,10 +16,11 @@ export function ResultModal({ ref, result, targetTime }) {
 
   return (
     <dialog ref={dialog} className="result-modal">
-      <h2>You {result}</h2>
+      {userLost && <h2>You Lost</h2>}
       <p>The target time was {targetTime} seconds.</p>
       <p>
-        You stopped the timer with <strong>X seconds left.</strong>
+        You stopped the timer with{' '}
+        <strong>{formattedRemainingTime} seconds left.</strong>
       </p>
       <form method="dialog" action="">
         <button>Close</button>
