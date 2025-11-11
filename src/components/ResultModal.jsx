@@ -1,6 +1,6 @@
 import { useImperativeHandle, useRef } from 'react';
 
-export function ResultModal({ ref, targetTime, remainingTime }) {
+export function ResultModal({ ref, targetTime, remainingTime, onReset }) {
   const dialog = useRef();
 
   const userLost = remainingTime <= 0;
@@ -22,7 +22,7 @@ export function ResultModal({ ref, targetTime, remainingTime }) {
         You stopped the timer with{' '}
         <strong>{formattedRemainingTime} seconds left.</strong>
       </p>
-      <form method="dialog" action="">
+      <form method="dialog" onSubmit={onReset}>
         <button>Close</button>
       </form>
     </dialog>
